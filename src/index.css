@@ -16,7 +16,7 @@
   /* Light mode overrides */
   @media (prefers-color-scheme: light) {
     body {
-      @apply bg-slate-50 text-slate-700;
+      @apply bg-white text-slate-900;
     }
   }
 
@@ -25,7 +25,7 @@
   }
 
   html:not(.dark) body {
-    @apply bg-slate-50 text-slate-700;
+    @apply bg-white text-slate-900;
   }
 
   /* Leave room for the fixed navbar when jumping to a section */
@@ -68,6 +68,52 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+
+  /* Light mode text colors */
+  html:not(.dark) h1,
+  html:not(.dark) h2,
+  html:not(.dark) h3,
+  html:not(.dark) h4,
+  html:not(.dark) h5,
+  html:not(.dark) h6 {
+    @apply text-slate-900;
+  }
+
+  html:not(.dark) p,
+  html:not(.dark) span,
+  html:not(.dark) div,
+  html:not(.dark) a {
+    @apply text-slate-900;
+  }
+
+  html:not(.dark) .text-slate-400,
+  html:not(.dark) .text-slate-500 {
+    @apply text-slate-700 !important;
+  }
+
+  html:not(.dark) .text-white {
+    @apply text-slate-900 !important;
+  }
+
+  html:not(.dark) .text-cyan-300 {
+    @apply text-cyan-600 !important;
+  }
+
+  html:not(.dark) .dark\:text-white {
+    @apply text-slate-900 !important;
+  }
+
+  html:not(.dark) .dark\:text-slate-400 {
+    @apply text-slate-700 !important;
+  }
+
+  html:not(.dark) .dark\:text-slate-300 {
+    @apply text-slate-800 !important;
+  }
+
+  html:not(.dark) .dark\:text-cyan-300 {
+    @apply text-cyan-600 !important;
+  }
 }
 
 @layer components {
@@ -84,11 +130,11 @@
   }
 
   .card {
-    @apply rounded-2xl transition-colors dark:border-white/10 dark:bg-white/[0.03] border-slate-200 bg-slate-100/50;
+    @apply rounded-2xl transition-colors dark:border-white/10 dark:bg-white/[0.03] border-slate-200 bg-white;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 border-slate-300 bg-slate-200 text-slate-700;
+    @apply inline-flex items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 border-slate-300 bg-slate-100 text-slate-900;
   }
 
   .btn {
@@ -100,7 +146,7 @@
   }
 
   .btn-ghost {
-    @apply btn transition-colors dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-violet-400/60 dark:hover:bg-white/[0.06] border-slate-300 bg-slate-100 text-slate-700 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-slate-200;
+    @apply btn transition-colors dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-violet-400/60 dark:hover:bg-white/[0.06] border-slate-300 bg-white text-slate-900 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-slate-100;
   }
 
   /* Receding 3D grid used behind the hero */
