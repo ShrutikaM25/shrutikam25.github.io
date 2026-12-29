@@ -22,7 +22,7 @@ const ExperienceItem = ({ exp }) => {
 
   return (
     <li className="relative pl-16 sm:pl-24">
-      <span className="absolute left-0 top-2 grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-white shadow-[0_0_0_6px_#05050a,0_0_30px_rgba(139,92,246,0.45)] sm:h-12 sm:w-12">
+      <span className="absolute left-0 top-2 grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-snow shadow-[0_0_0_6px_rgb(var(--ink-950)),0_0_30px_rgba(139,92,246,0.45)] sm:h-12 sm:w-12">
         <img src={exp.logo} alt="" className="h-full w-full object-contain p-1" />
       </span>
 
@@ -44,7 +44,7 @@ const ExperienceItem = ({ exp }) => {
 
           <dl className={`mt-6 grid grid-cols-2 gap-3 ${metricGrid[exp.metrics.length] || 'sm:grid-cols-3'}`}>
             {exp.metrics.map((metric) => (
-              <div key={metric.label} className="rounded-xl border border-white/10 bg-ink-900/70 p-4">
+              <div key={metric.label} className="rounded-xl border border-white/10 bg-ink-800/60 p-4">
                 <dt className="sr-only">{metric.label}</dt>
                 <dd className="text-gradient whitespace-nowrap font-display text-xl font-semibold sm:text-2xl lg:text-3xl">
                   {metric.value}
@@ -150,7 +150,7 @@ const WorkExperience = () => {
                 <div className="grid gap-4 pt-6 sm:grid-cols-2">
                   {earlierExperiences.map((exp) => (
                     <div key={exp.id} className="card flex gap-4 rounded-2xl p-5">
-                      <img src={exp.logo} alt="" className="h-11 w-11 shrink-0 rounded-xl bg-white object-contain p-1" />
+                      <img src={exp.logo} alt="" className="h-11 w-11 shrink-0 rounded-xl bg-snow object-contain p-1" />
                       <div>
                         <h4 className="font-semibold text-white">{exp.position}</h4>
                         <p className="text-sm text-cyan-300">{exp.company}</p>

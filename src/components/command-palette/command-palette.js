@@ -1,159 +1,199 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiCommand, FiArrowRight, FiArrowLeft, FiFolder } from 'react-icons/fi';
+import { FiArrowRight, FiCommand, FiFolder, FiMoon, FiSearch, FiSun } from 'react-icons/fi';
 import { navLinks } from '../home/home';
-import { projectsData, featuredProjects } from '../../utils/data/projects-data';
+import { featuredProjects, projectsData } from '../../utils/data/projects-data';
+import { useTheme } from '../../utils/ThemeContext';
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '');
+const shortcutLabel = isMac ? '⌘ K' : 'Ctrl K';
+
+const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 const CommandPalette = () => {
+  const { isDark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState('');
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const listRef = useRef(null);
 
-  const commands = useMemo(
-    () => {
-      const allProjects = [...featuredProjects, ...projectsData];
-      return [
-      {
-        section: 'Navigate',
-        items: navLinks.map((link) => ({
-          id: link.id,
-          name: link.label,
-          type: 'section',
-          perform: () => {
-            const el = document.getElementById(link.id);
-            el?.scrollIntoView({ behavior: 'smooth' });
-            setOpen(false);
-          },
-        })),
-      },
-      {
-        section: 'Projects',
-        items: allProjects.map((project) => ({
-          id: project.id,
-          name: project.name,
-          type: 'project',
-          category: project.categories?.[0] || 'Project',
-          perform: () => {
-            const el = document.getElementById('projects');
-            el?.scrollIntoView({ behavior: 'smooth' });
-            setOpen(false);
-          },
-        })),
-      },
-      ];
-    },
-    []
-  );
+  const close = () => {
+    setOpen(false);
+    setQuery('');
+    setActive(0);
+  };
 
-  const filtered = useMemo(() => {
-    if (!search) return commands;
-    return commands
-      .map((section) => ({
-        ...section,
-        items: section.items.filter((item) => item.name.toLowerCase().includes(search.toLowerCase())),
-      }))
-      .filter((section) => section.items.length > 0);
-  }, [search, commands]);
+  const items = useMemo(() => {
+    const list = [
+      ...navLinks.map((link) => ({
+        key: `nav-${link.id}`,
+        group: 'Go to',
+        label: link.label,
+        hint: 'Section',
+        icon: FiArrowRight,
+        run: () => scrollToSection(link.id),
+      })),
+      ...[...featuredProjects, ...projectsData].map((project) => ({
+        key: `project-${project.id}`,
+        group: 'Projects',
+        label: project.name,
+        hint: project.categories?.[0] || 'Featured',
+        icon: FiFolder,
+        run: () => scrollToSection('projects'),
+      })),
+      {
+        key: 'toggle-theme',
+        group: 'Preferences',
+        label: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+        hint: 'Theme',
+        icon: isDark ? FiSun : FiMoon,
+        run: toggle,
+      },
+    ];
+    const q = query.trim().toLowerCase();
+    return q ? list.filter((item) => `${item.label} ${item.hint}`.toLowerCase().includes(q)) : list;
+  }, [query, isDark, toggle]);
 
   useEffect(() => {
-    const handleKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-      if (e.key === 'Escape' && open) {
-        setOpen(false);
+    const onKey = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setOpen((value) => !value);
       }
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+  useEffect(() => {
+    if (!open) return undefined;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [open]);
+
+  useEffect(() => {
+    listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [active, items]);
+
+  const run = (item) => {
+    close();
+    // let the overlay unmount first so smooth scrolling isn't blocked by the scroll lock
+    setTimeout(item.run, 50);
+  };
+
+  const onInputKey = (event) => {
+    if (event.key === 'Escape') close();
+    else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActive((i) => Math.min(i + 1, items.length - 1));
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive((i) => Math.max(i - 1, 0));
+    } else if (event.key === 'Enter' && items[active]) {
+      event.preventDefault();
+      run(items[active]);
+    }
+  };
+
+  let lastGroup = null;
 
   return (
     <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Open command palette"
+        className="card fixed bottom-6 right-6 z-40 hidden items-center gap-2 !rounded-lg px-3 py-1.5 font-mono text-xs text-slate-400 transition hover:text-white lg:flex"
+      >
+        {isMac ? (
+          <>
+            <FiCommand aria-hidden="true" /> K
+          </>
+        ) : (
+          'Ctrl K'
+        )}
+      </button>
+
       <AnimatePresence>
         {open && (
-          <>
+          <motion.div
+            className="fixed inset-0 z-[90] flex items-start justify-center bg-black/50 px-4 pt-[15vh] backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={close}
+          >
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-              className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed inset-x-4 top-[20%] z-[71] mx-auto max-w-2xl rounded-2xl dark:bg-ink-900 bg-white dark:border-white/10 border-slate-300 border shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command palette"
+              initial={{ opacity: 0, y: -16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+              onClick={(event) => event.stopPropagation()}
+              className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-2xl shadow-black/60"
             >
-              <div className="border-b dark:border-white/10 border-slate-200 p-4">
-                <div className="flex items-center gap-3 dark:text-slate-400 text-slate-600">
-                  <FiCommand className="text-lg" />
-                  <input
-                    autoFocus
-                    type="text"
-                    placeholder="Search sections or projects..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-transparent outline-none dark:text-white text-slate-900 placeholder-current"
-                  />
-                </div>
+              <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+                <FiSearch className="text-slate-400" aria-hidden="true" />
+                <input
+                  autoFocus
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setActive(0);
+                  }}
+                  onKeyDown={onInputKey}
+                  placeholder="Search sections, projects, actions…"
+                  aria-label="Search"
+                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+                />
+                <kbd className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">esc</kbd>
               </div>
 
-              <div className="max-h-[400px] overflow-y-auto">
-                {filtered.length === 0 ? (
-                  <div className="p-8 text-center dark:text-slate-400 text-slate-600">
-                    <p>No results found for "{search}"</p>
-                  </div>
-                ) : (
-                  filtered.map((section) => (
-                    <div key={section.section} className="dark:border-white/10 border-slate-200 border-b last:border-b-0">
-                      <div className="px-4 py-2 font-mono text-[11px] uppercase tracking-wider dark:text-slate-500 text-slate-600">
-                        {section.section}
-                      </div>
-                      {section.items.map((item) => (
+              <ul ref={listRef} role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
+                {items.length === 0 && <li className="px-4 py-8 text-center text-sm text-slate-400">No results for “{query}”</li>}
+                {items.map((item, index) => {
+                  const showGroup = item.group !== lastGroup;
+                  lastGroup = item.group;
+                  const Icon = item.icon;
+                  const isActive = index === active;
+                  return (
+                    <React.Fragment key={item.key}>
+                      {showGroup && (
+                        <li role="presentation" className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                          {item.group}
+                        </li>
+                      )}
+                      <li role="option" aria-selected={isActive} data-active={isActive}>
                         <button
-                          key={item.id}
-                          onClick={item.perform}
-                          className="w-full px-4 py-3 text-left transition dark:hover:bg-white/10 hover:bg-slate-100 flex items-center justify-between group"
+                          type="button"
+                          onClick={() => run(item)}
+                          onMouseMove={() => setActive(index)}
+                          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                            isActive ? 'bg-violet-500/15 text-white' : 'text-slate-300'
+                          }`}
                         >
-                          <div className="flex items-center gap-3">
-                            {item.type === 'section' ? <FiArrowRight className="text-slate-400" /> : <FiFolder className="text-slate-400" />}
-                            <div>
-                              <p className="dark:text-white text-slate-900 text-sm font-medium">{item.name}</p>
-                              {item.category && (
-                                <p className="text-xs dark:text-slate-500 text-slate-600 mt-0.5">{item.category}</p>
-                              )}
-                            </div>
-                          </div>
-                          <FiArrowLeft className="text-slate-300 dark:group-hover:text-slate-100 text-slate-700" />
+                          <Icon className={isActive ? 'text-violet-300' : 'text-slate-500'} aria-hidden="true" />
+                          <span className="flex-1 truncate text-sm">{item.label}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{item.hint}</span>
                         </button>
-                      ))}
-                    </div>
-                  ))
-                )}
-              </div>
+                      </li>
+                    </React.Fragment>
+                  );
+                })}
+              </ul>
 
-              <div className="border-t dark:border-white/10 border-slate-200 px-4 py-2 text-xs dark:text-slate-500 text-slate-600">
-                <div className="flex items-center justify-between">
-                  <span>Press <kbd className="inline-block rounded bg-slate-200 dark:bg-white/10 px-2 py-1">ESC</kbd> to close</span>
-                </div>
+              <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 font-mono text-[10px] text-slate-500">
+                <span>↑↓ navigate · ↵ select</span>
+                <span>{shortcutLabel} to toggle</span>
               </div>
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Keyboard shortcut hint in footer */}
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-50 hidden rounded-lg dark:border-white/10 dark:bg-white/5 border-slate-300 bg-slate-100 px-3 py-1.5 font-mono text-xs dark:text-slate-400 text-slate-600 dark:hover:bg-white/10 hover:bg-slate-200 transition lg:flex items-center gap-2"
-      >
-        <FiCommand /> K
-      </button>
     </>
   );
 };

@@ -29,7 +29,7 @@ export const featuredProjects = [
     description:
       'Automates CIS compliance audits: parses 1,200+ guidelines, stores embeddings in Redis and has an LLM generate the Bash audit scripts, run against an OS in Docker on GCP. A real-time file logger in ZODB feeds ensemble anomaly detection with DBSCAN clustering, and Ollama (Llama 3) explains every anomaly on an analytics dashboard.',
     tools: ['Python', 'Flask', 'React.js', 'Ollama · Llama 3', 'Redis', 'ZODB', 'Docker', 'GCP', 'DBSCAN', 'Bash'],
-    code: GITHUB,
+    code: `${GITHUB}/File-Categorization-and-Anomaly-Detection-in-File-system`,
     image: deeptrace,
   },
   {
@@ -40,7 +40,7 @@ export const featuredProjects = [
     description:
       'Generates personalised career roadmaps. Google Generative AI and NLP parse resumes for ATS optimisation, pdf2image and PIL handle documents, and external APIs add market insights. Scenario-based evaluations and real-time mentorship suggestions keep students engaged.',
     tools: ['Python', 'Streamlit', 'NLP', 'Google Generative AI', 'Transformers', 'pdf2image', 'PIL'],
-    code: GITHUB,
+    code: `${GITHUB}/DreamBridge-CareerHub`,
     image: dreambridge,
   },
 ];
@@ -54,7 +54,7 @@ export const projectsData = [
       'Legal assistant that predicts case outcomes with Gemini-1.5-Flash and RAG, retrieving precedents from Pinecone, explaining its reasoning and handling case data with encryption.',
     tools: ['React Native', 'Flask', 'LangChain', 'Pinecone', 'FAISS'],
     categories: ['GenAI & ML'],
-    code: GITHUB,
+    code: null, // no public repo yet
     image: JusticeMet,
   },
   {
@@ -64,7 +64,7 @@ export const projectsData = [
       "AI-powered phishing simulation built at Newton's Apple: automated attack campaigns, behaviour tracking and real-time threat analytics, cutting phishing susceptibility by 92%.",
     tools: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'AWS SES'],
     categories: ['Security', 'Full Stack'],
-    code: GITHUB,
+    code: null, // no public repo yet
     image: phishInstinct,
     imageFit: 'contain', // company logo rather than a screenshot
   },
@@ -75,7 +75,7 @@ export const projectsData = [
       'Privacy-preserving Federated Learning model for depression analysis, served through a Flask REST API that cut assessment response time by 50%, with Gemini API insights.',
     tools: ['TensorFlow', 'Keras', 'Flask', 'Gemini API', 'Pandas'],
     categories: ['GenAI & ML'],
-    code: GITHUB,
+    code: null, // no public repo yet
     image: FML,
   },
   {
@@ -85,7 +85,7 @@ export const projectsData = [
       'Resume analysis with Google Generative AI: skill-gap analysis, job-fit prediction and real-time feedback on a Streamlit dashboard processing 1,500+ data points.',
     tools: ['Python', 'Streamlit', 'Google Generative AI', 'pdf2image'],
     categories: ['GenAI & ML'],
-    code: GITHUB,
+    code: `${GITHUB}/ATS_Tracker`,
     image: ATS,
   },
   {
@@ -95,7 +95,7 @@ export const projectsData = [
       'Chat with your PDFs: search, retrieve and summarise documents in natural language, with speech-to-text input. Built on Next.js, LangChain and Supabase.',
     tools: ['Next.js', 'LangChain', 'Supabase', 'Node.js', 'Material-UI'],
     categories: ['GenAI & ML', 'Full Stack'],
-    code: GITHUB,
+    code: `${GITHUB}/PageTalk`,
     image: PageTalk,
   },
   {
@@ -105,7 +105,7 @@ export const projectsData = [
       'Upload a meal photo to identify food items, estimate calories and get a nutrient breakdown with personalised dietary advice from Google Generative AI.',
     tools: ['Python', 'Streamlit', 'Google Generative AI'],
     categories: ['GenAI & ML'],
-    code: GITHUB,
+    code: `${GITHUB}/Calorie-Advisor-App`,
     image: Calorie,
   },
   {
@@ -115,7 +115,7 @@ export const projectsData = [
       'Context-aware conversational assistant with a Gradio interface, REST API integration, real-time feedback and robust error handling.',
     tools: ['Python', 'Gradio', 'REST API'],
     categories: ['GenAI & ML'],
-    code: GITHUB,
+    code: null, // no public repo yet
     image: Chatbot,
   },
   {
@@ -125,7 +125,9 @@ export const projectsData = [
       'Social microblogging and live-streaming platform with Firebase auth, media posts, video calls for 100+ users and Razorpay subscriptions.',
     tools: ['React.js', 'Node.js', 'Firebase', 'MongoDB', 'JWT'],
     categories: ['Full Stack'],
-    code: GITHUB,
+    code: `${GITHUB}/Buzzstream-frontend`,
+    codeLabel: 'Frontend repo',
+    extraCode: [{ label: 'Backend repo', url: `${GITHUB}/Buzzstream-backend` }],
     image: Twitter,
   },
   {
@@ -135,7 +137,7 @@ export const projectsData = [
       'Currency analyser with real-time exchange rates, bidirectional conversion and historical trend charts.',
     tools: ['React.js', 'Node.js', 'Express.js', 'Chart.js', 'Tailwind CSS'],
     categories: ['Full Stack'],
-    code: GITHUB,
+    code: `${GITHUB}/FX_Currency_Exchange`,
     image: Currency,
   },
   {
@@ -145,7 +147,7 @@ export const projectsData = [
       'Community movie-review hub with personalised recommendations and trending titles, on a Spring Boot and MongoDB backend.',
     tools: ['React.js', 'Spring Boot', 'MongoDB', 'Bootstrap'],
     categories: ['Full Stack'],
-    code: GITHUB,
+    code: null, // no public repo yet
     image: review,
   },
   {
@@ -155,7 +157,7 @@ export const projectsData = [
       'Real-time emergency bed allocation that prioritises critical cases and tracks hospital availability.',
     tools: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
     categories: ['Full Stack'],
-    code: GITHUB,
+    code: `${GITHUB}/Emergency-Bed-Booking-System`,
     image: rapidcare,
   },
   {
@@ -165,7 +167,7 @@ export const projectsData = [
       'Marketplace connecting local artisans with buyers, with creator profiles and curated product pages.',
     tools: ['React.js', 'Redux', 'Stripe', 'Tailwind CSS'],
     categories: ['Full Stack'],
-    code: GITHUB,
+    code: `${GITHUB}/Handmade_Emporium`,
     image: handmade,
   },
   {
@@ -174,7 +176,7 @@ export const projectsData = [
     description: 'Steganography desktop app that hides encrypted messages inside images and retrieves them on demand.',
     tools: ['Python', 'Tkinter', 'Pillow', 'Stegano'],
     categories: ['Security'],
-    code: GITHUB,
+    code: `${GITHUB}/Image-Steganography`,
     image: Steganography,
   },
 ];

@@ -13,7 +13,7 @@ Live: https://shrutikam.netlify.app
 - **Skills:** a draggable 3D icon globe and grouped skill lists.
 - **Education:** an animated CGPA ring and score bars.
 - **Achievements:** 3D flip cards for podium finishes, plus a list of other milestones.
-- **Contact:** an EmailJS form, copy-to-clipboard email, and social links.
+- **Contact:** LinkedIn and GitHub cards (no form or email address).
 
 Motion respects `prefers-reduced-motion`. The 3D scenes pause when scrolled off-screen, and three.js loads in a separate chunk.
 
@@ -37,18 +37,6 @@ Skill logos come from `src/utils/svg/skills/`, matched by name. Skills without a
 - `npm start`: development server at http://localhost:3000
 - `npm run build`: production build in `build/`
 - `npm test`: content consistency tests
-
-## Contact form
-
-Set these in `.env` (EmailJS):
-
-```
-REACT_APP_EMAILJS_USER_ID=
-REACT_APP_EMAILJS_SERVICE_ID=
-REACT_APP_EMAILJS_TEMPLATE_ID=
-```
-
-The template receives `name`, `email` and `message`.
 
 ## Deploying
 

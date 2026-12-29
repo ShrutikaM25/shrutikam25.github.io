@@ -19,7 +19,7 @@ const ScoreRing = ({ score, max, label }) => (
           <stop offset="100%" stopColor="#22d3ee" />
         </linearGradient>
       </defs>
-      <circle cx="64" cy="64" r={RING_RADIUS} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="10" />
+      <circle cx="64" cy="64" r={RING_RADIUS} fill="none" className="stroke-white/10" strokeWidth="10" />
       <motion.circle
         cx="64"
         cy="64"

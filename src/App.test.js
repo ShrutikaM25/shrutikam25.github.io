@@ -9,8 +9,9 @@ import { personalData, stats } from './utils/data/personal-data';
 const unique = (items) => new Set(items).size === items.length;
 
 test('contact details are filled in', () => {
-  ['name', 'email', 'phone', 'github', 'linkedIn'].forEach((key) => expect(personalData[key]).toBeTruthy());
-  expect(personalData.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  ['name', 'github', 'linkedIn'].forEach((key) => expect(personalData[key]).toBeTruthy());
+  // Public contact is limited to LinkedIn and GitHub
+  ['email', 'phone', 'location'].forEach((key) => expect(personalData).not.toHaveProperty(key));
   expect(stats.length).toBeGreaterThan(0);
 });
 

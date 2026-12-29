@@ -39,7 +39,7 @@ const Skills = () => (
                     key={skill}
                     className="flex items-center gap-2 rounded-lg border border-white/10 bg-ink-900/70 py-1.5 pl-1.5 pr-3 text-sm text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50"
                   >
-                    <span className="grid h-6 w-6 place-items-center rounded-md bg-white/95">
+                    <span className="grid h-6 w-6 place-items-center rounded-md bg-snow/95">
                       <SkillIcon name={skill} className="h-4 w-4" />
                     </span>
                     {skill}

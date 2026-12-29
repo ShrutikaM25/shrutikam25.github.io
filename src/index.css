@@ -2,30 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme palette. Tailwind's white / slate / ink / accent shades read these variables
+   (see tailwind.config.js), so flipping the class on <html> re-themes every component. */
+:root {
+  color-scheme: dark;
+  --white: 255 255 255;
+  --black: 0 0 0;
+
+  --ink-950: 5 5 10;
+  --ink-900: 10 10 20;
+  --ink-800: 16 16 30;
+  --ink-700: 24 24 41;
+  --ink-600: 34 34 58;
+
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+  --slate-950: 2 6 23;
+
+  --cyan-200: 165 243 252;
+  --cyan-300: 103 232 249;
+  --violet-200: 221 214 254;
+  --violet-300: 196 181 253;
+  --violet-950: 46 16 101;
+  --emerald-300: 110 231 183;
+  --amber-200: 253 230 138;
+  --amber-300: 252 211 77;
+  --pink-300: 249 168 212;
+  --rose-300: 253 164 175;
+
+  --scroll-track: 5 5 10;
+}
+
+/* Light theme: text/overlay colours flip to dark slate, surfaces become soft whites,
+   and the pale accent shades deepen so they stay readable on a light background. */
+html.light {
+  color-scheme: light;
+  --white: 15 23 42;
+  --black: 71 85 105;
+
+  --ink-950: 244 246 252;
+  --ink-900: 255 255 255;
+  --ink-800: 238 241 248;
+  --ink-700: 226 230 241;
+  --ink-600: 208 214 230;
+
+  --slate-50: 2 6 23;
+  --slate-100: 15 23 42;
+  --slate-200: 30 41 59;
+  --slate-300: 51 65 85;
+  --slate-400: 71 85 105;
+  --slate-500: 100 116 139;
+  --slate-600: 148 163 184;
+  --slate-700: 203 213 225;
+  --slate-800: 226 232 240;
+  --slate-900: 241 245 249;
+  --slate-950: 248 250 252;
+
+  --cyan-200: 14 116 144;
+  --cyan-300: 14 116 144;
+  --violet-200: 109 40 217;
+  --violet-300: 109 40 217;
+  --violet-950: 196 181 253;
+  --emerald-300: 4 120 87;
+  --amber-200: 180 83 9;
+  --amber-300: 217 119 6;
+  --pink-300: 219 39 119;
+  --rose-300: 225 29 72;
+
+  --scroll-track: 244 246 252;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-ink-950 font-sans text-slate-300 antialiased transition-colors;
+    @apply bg-ink-950 font-sans text-slate-300 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
     /* clip (not hidden) so sticky elements keep working */
     overflow-x: clip;
-  }
-
-  /* Light mode overrides */
-  @media (prefers-color-scheme: light) {
-    body {
-      @apply bg-white text-slate-900;
-    }
-  }
-
-  html.dark body {
-    @apply bg-ink-950 text-slate-300;
-  }
-
-  html:not(.dark) body {
-    @apply bg-white text-slate-900;
   }
 
   /* Leave room for the fixed navbar when jumping to a section */
@@ -41,78 +105,19 @@
   ::-webkit-scrollbar {
     width: 10px;
   }
-
-  html.dark ::-webkit-scrollbar-track {
-    background: #05050a;
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--scroll-track));
   }
-
-  html:not(.dark) ::-webkit-scrollbar-track {
-    background: #f1f5f9;
-  }
-
   ::-webkit-scrollbar-thumb {
     background: linear-gradient(#7c3aed, #0891b2);
     border-radius: 999px;
-  }
-
-  html.dark ::-webkit-scrollbar-thumb {
-    border: 2px solid #05050a;
-  }
-
-  html:not(.dark) ::-webkit-scrollbar-thumb {
-    border: 2px solid #f1f5f9;
+    border: 2px solid rgb(var(--scroll-track));
   }
 
   :focus-visible {
-    outline: 2px solid #a78bfa;
+    outline: 2px solid #8b5cf6;
     outline-offset: 3px;
     border-radius: 6px;
-  }
-
-  /* Light mode text colors */
-  html:not(.dark) h1,
-  html:not(.dark) h2,
-  html:not(.dark) h3,
-  html:not(.dark) h4,
-  html:not(.dark) h5,
-  html:not(.dark) h6 {
-    @apply text-slate-900;
-  }
-
-  html:not(.dark) p,
-  html:not(.dark) span,
-  html:not(.dark) div,
-  html:not(.dark) a {
-    @apply text-slate-900;
-  }
-
-  html:not(.dark) .text-slate-400,
-  html:not(.dark) .text-slate-500 {
-    @apply text-slate-700 !important;
-  }
-
-  html:not(.dark) .text-white {
-    @apply text-slate-900 !important;
-  }
-
-  html:not(.dark) .text-cyan-300 {
-    @apply text-cyan-600 !important;
-  }
-
-  html:not(.dark) .dark\:text-white {
-    @apply text-slate-900 !important;
-  }
-
-  html:not(.dark) .dark\:text-slate-400 {
-    @apply text-slate-700 !important;
-  }
-
-  html:not(.dark) .dark\:text-slate-300 {
-    @apply text-slate-800 !important;
-  }
-
-  html:not(.dark) .dark\:text-cyan-300 {
-    @apply text-cyan-600 !important;
   }
 }
 
@@ -128,13 +133,26 @@
     background-clip: text;
     color: transparent;
   }
+  html.light .text-gradient {
+    background-image: linear-gradient(90deg, #7c3aed 0%, #c026d3 50%, #0891b2 100%);
+  }
 
   .card {
-    @apply rounded-2xl transition-colors dark:border-white/10 dark:bg-white/[0.03] border-slate-200 bg-white;
+    @apply rounded-2xl border border-white/10 bg-white/[0.03];
+  }
+  /* On light backgrounds a 3% tint disappears, so cards become white surfaces with a soft shadow */
+  html.light .card {
+    background-color: #fff;
+    border-color: rgb(15 23 42 / 0.09);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -16px rgb(15 23 42 / 0.16);
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 border-slate-300 bg-slate-100 text-slate-900;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300;
+  }
+  html.light .chip {
+    background-color: rgb(15 23 42 / 0.05);
+    border-color: rgb(15 23 42 / 0.1);
   }
 
   .btn {
@@ -142,11 +160,21 @@
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-lg shadow-violet-900/40 hover:-translate-y-0.5 hover:shadow-violet-700/50;
+    @apply btn bg-gradient-to-r from-violet-600 to-cyan-600 text-snow shadow-lg shadow-violet-900/40 hover:-translate-y-0.5 hover:shadow-violet-700/50;
+  }
+  html.light .btn-primary {
+    box-shadow: 0 10px 24px -8px rgb(124 58 237 / 0.5);
   }
 
   .btn-ghost {
-    @apply btn transition-colors dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-violet-400/60 dark:hover:bg-white/[0.06] border-slate-300 bg-white text-slate-900 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-slate-100;
+    @apply btn border border-white/15 bg-white/[0.03] text-slate-100 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-white/[0.06];
+  }
+  html.light .btn-ghost {
+    background-color: rgb(255 255 255 / 0.8);
+    border-color: rgb(15 23 42 / 0.15);
+  }
+  html.light .btn-ghost:hover {
+    background-color: #fff;
   }
 
   /* Receding 3D grid used behind the hero */
@@ -164,6 +192,10 @@
     -webkit-mask-image: linear-gradient(to top, black 10%, transparent 85%);
     mask-image: linear-gradient(to top, black 10%, transparent 85%);
     @apply animate-grid-move;
+  }
+  html.light .grid-floor {
+    background-image: linear-gradient(rgba(124, 58, 237, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.16) 1px, transparent 1px);
   }
 
   /* 3D flip cards (Achievements) */

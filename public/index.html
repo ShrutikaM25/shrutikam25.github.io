@@ -29,6 +29,21 @@
       rel="stylesheet"
     />
 
+    <script>
+      // Apply the saved theme before first paint to avoid a dark/light flash. Dark is the default.
+      (function () {
+        var theme = 'dark';
+        try {
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
+        } catch (e) {}
+        document.documentElement.classList.add(theme);
+        if (theme === 'light') {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#f4f6fc');
+        }
+      })();
+    </script>
+
     <title>Shrutika Malve | Full Stack & GenAI Engineer</title>
   </head>
   <body>

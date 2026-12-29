@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme } from '../../utils/ThemeContext';
 
 // A rotating "neural network" globe: nodes on a sphere, links between neighbours,
 // and signal pulses travelling along the links. Drag to spin, the pointer tilts it.
@@ -10,9 +11,40 @@ const RADIUS = 2.1;
 const LINK_DISTANCE = 0.6;
 const PULSE_COUNT = 46;
 
-const VIOLET = new THREE.Color('#8b5cf6');
-const CYAN = new THREE.Color('#22d3ee');
-const PINK = new THREE.Color('#f0abfc');
+// Additive blending gives the glow on dark backgrounds but disappears on light ones,
+// so the light theme uses deeper colours with normal blending.
+const PALETTES = {
+  dark: {
+    violet: new THREE.Color('#8b5cf6'),
+    cyan: new THREE.Color('#22d3ee'),
+    pink: new THREE.Color('#f0abfc'),
+    pulse: '#e0f2fe',
+    core: '#a78bfa',
+    coreFill: '#22d3ee',
+    ringA: '#8b5cf6',
+    ringB: '#22d3ee',
+    blending: THREE.AdditiveBlending,
+    nodeSize: 0.09,
+    linkOpacity: 0.22,
+    coreOpacity: 0.45,
+    fillOpacity: 0.18,
+  },
+  light: {
+    violet: new THREE.Color('#6d28d9'),
+    cyan: new THREE.Color('#0e7490'),
+    pink: new THREE.Color('#c026d3'),
+    pulse: '#be185d',
+    core: '#6d28d9',
+    coreFill: '#0891b2',
+    ringA: '#7c3aed',
+    ringB: '#0891b2',
+    blending: THREE.NormalBlending,
+    nodeSize: 0.1,
+    linkOpacity: 0.4,
+    coreOpacity: 0.55,
+    fillOpacity: 0.14,
+  },
+};
 
 // Small deterministic PRNG so the network looks the same on every load.
 const mulberry32 = (seed) => () => {
@@ -22,7 +54,8 @@ const mulberry32 = (seed) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-const buildNetwork = () => {
+const buildNetwork = (palette) => {
+  const { violet, cyan, pink } = palette;
   const random = mulberry32(25);
   const nodes = [];
   const nodePositions = new Float32Array(NODE_COUNT * 3);
@@ -41,8 +74,8 @@ const buildNetwork = () => {
     );
     nodes.push(v);
     v.toArray(nodePositions, i * 3);
-    color.copy(VIOLET).lerp(CYAN, (v.y / RADIUS + 1) / 2);
-    if (random() > 0.93) color.copy(PINK);
+    color.copy(violet).lerp(cyan, (v.y / RADIUS + 1) / 2);
+    if (random() > 0.93) color.copy(pink);
     color.toArray(nodeColors, i * 3);
   }
 
@@ -88,12 +121,12 @@ const useDotTexture = () =>
     return new THREE.CanvasTexture(canvas);
   }, []);
 
-const Network = ({ drag, reduceMotion }) => {
+const Network = ({ drag, reduceMotion, palette }) => {
   const spin = useRef();
   const tilt = useRef();
   const core = useRef();
   const pulseAttr = useRef();
-  const data = useMemo(buildNetwork, []);
+  const data = useMemo(() => buildNetwork(palette), [palette]);
   const dot = useDotTexture();
   const pulsePositions = useMemo(() => new Float32Array(PULSE_COUNT * 3), []);
 
@@ -143,12 +176,12 @@ const Network = ({ drag, reduceMotion }) => {
             <bufferAttribute attach="attributes-color" count={NODE_COUNT} array={data.nodeColors} itemSize={3} />
           </bufferGeometry>
           <pointsMaterial
-            size={0.09}
+            size={palette.nodeSize}
             map={dot}
             vertexColors
             transparent
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
+            blending={palette.blending}
           />
         </points>
 
@@ -163,7 +196,7 @@ const Network = ({ drag, reduceMotion }) => {
             />
             <bufferAttribute attach="attributes-color" count={data.linkColors.length / 3} array={data.linkColors} itemSize={3} />
           </bufferGeometry>
-          <lineBasicMaterial vertexColors transparent opacity={0.22} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <lineBasicMaterial vertexColors transparent opacity={palette.linkOpacity} depthWrite={false} blending={palette.blending} />
         </lineSegments>
 
         {/* Signal pulses */}
@@ -181,32 +214,32 @@ const Network = ({ drag, reduceMotion }) => {
           <pointsMaterial
             size={0.16}
             map={dot}
-            color="#e0f2fe"
+            color={palette.pulse}
             transparent
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
+            blending={palette.blending}
           />
         </points>
 
         {/* Core */}
         <mesh ref={core}>
           <icosahedronGeometry args={[0.85, 1]} />
-          <meshBasicMaterial color="#a78bfa" wireframe transparent opacity={0.45} />
+          <meshBasicMaterial color={palette.core} wireframe transparent opacity={palette.coreOpacity} />
         </mesh>
         <mesh>
           <sphereGeometry args={[0.5, 32, 32]} />
-          <meshBasicMaterial color="#22d3ee" transparent opacity={0.18} />
+          <meshBasicMaterial color={palette.coreFill} transparent opacity={palette.fillOpacity} />
         </mesh>
       </group>
 
       {/* Orbit rings */}
       <mesh rotation={[Math.PI / 2.3, 0.2, 0]}>
         <torusGeometry args={[2.85, 0.006, 8, 220]} />
-        <meshBasicMaterial color="#8b5cf6" transparent opacity={0.55} />
+        <meshBasicMaterial color={palette.ringA} transparent opacity={0.55} />
       </mesh>
       <mesh rotation={[Math.PI / 1.7, -0.5, 0.3]}>
         <torusGeometry args={[3.2, 0.004, 8, 220]} />
-        <meshBasicMaterial color="#22d3ee" transparent opacity={0.35} />
+        <meshBasicMaterial color={palette.ringB} transparent opacity={0.4} />
       </mesh>
     </group>
   );
@@ -222,6 +255,8 @@ const FallbackOrb = () => (
 );
 
 const HeroScene = () => {
+  const { isDark } = useTheme();
+  const palette = isDark ? PALETTES.dark : PALETTES.light;
   const wrapper = useRef(null);
   const drag = useRef({ dragging: false, vx: 0, vy: 0, lastX: 0, lastY: 0 });
   const [visible, setVisible] = useState(true);
@@ -270,7 +305,7 @@ const HeroScene = () => {
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         fallback={<FallbackOrb />}
       >
-        <Network drag={drag} reduceMotion={reduceMotion} />
+        <Network key={isDark ? 'dark' : 'light'} drag={drag} reduceMotion={reduceMotion} palette={palette} />
       </Canvas>
     </div>
   );

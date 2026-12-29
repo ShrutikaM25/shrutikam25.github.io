@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin } from 'react-icons/fi';
 import resume from '../../utils/Resume.pdf';
 import { personalData, stats } from '../../utils/data/personal-data';
 import CountUp from '../helper/count-up';
@@ -33,7 +33,7 @@ const RoleRotator = ({ roles }) => {
           animate={{ rotateX: 0, opacity: 1 }}
           exit={{ rotateX: 90, opacity: 0 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="inline-block origin-center font-semibold dark:text-cyan-300 text-cyan-600"
+          className="inline-block origin-center font-semibold text-cyan-300"
         >
           {roles[index]}
         </motion.span>
@@ -87,7 +87,7 @@ const Intro = () => {
             {personalData.currentRole} @ {personalData.currentCompany}
           </motion.span>
 
-          <h1 className="font-display text-6xl font-bold leading-[0.95] tracking-tight dark:text-white text-slate-900 [perspective:800px] sm:text-7xl lg:text-8xl">
+          <h1 className="font-display text-6xl font-bold leading-[0.95] tracking-tight text-white [perspective:800px] sm:text-7xl lg:text-8xl">
             <motion.span custom={0} variants={wordVariants} initial="hidden" animate="show" className="inline-block origin-bottom">
               {firstName}
             </motion.span>
@@ -97,12 +97,12 @@ const Intro = () => {
             </motion.span>
           </h1>
 
-          <motion.p {...fadeUp(0.45)} className="mt-6 text-xl dark:text-slate-300 text-slate-700 sm:text-2xl">
-            <span className="dark:text-slate-400 text-slate-600">I'm a </span>
+          <motion.p {...fadeUp(0.45)} className="mt-6 text-xl text-slate-300 sm:text-2xl">
+            <span className="text-slate-400">I'm a </span>
             <RoleRotator roles={personalData.roles} />
           </motion.p>
 
-          <motion.p {...fadeUp(0.55)} className="mx-auto mt-5 max-w-xl text-base leading-relaxed dark:text-slate-400 text-slate-700 lg:mx-0">
+          <motion.p {...fadeUp(0.55)} className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-400 lg:mx-0">
             {personalData.tagline}
           </motion.p>
 
@@ -119,7 +119,6 @@ const Intro = () => {
             {[
               { href: personalData.github, label: 'GitHub', icon: <FiGithub /> },
               { href: personalData.linkedIn, label: 'LinkedIn', icon: <FiLinkedin /> },
-              { href: `mailto:${personalData.email}`, label: 'Email', icon: <FiMail /> },
             ].map((social) => (
               <a
                 key={social.label}
@@ -127,7 +126,7 @@ const Intro = () => {
                 target={social.href.startsWith('http') ? '_blank' : undefined}
                 rel="noreferrer"
                 aria-label={social.label}
-                className="grid h-11 w-11 place-items-center rounded-full dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-violet-400/60 dark:hover:text-white border-slate-300 bg-white text-slate-700 transition hover:-translate-y-1 hover:border-violet-400/60 hover:text-slate-900"
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-slate-300 transition hover:-translate-y-1 hover:border-violet-400/60 hover:text-white"
               >
                 {social.icon}
               </a>
@@ -149,15 +148,15 @@ const Intro = () => {
           {floatingChips.map((chip) => (
             <span
               key={chip.label}
-              className={`chip pointer-events-none absolute hidden animate-float dark:bg-ink-900/80 dark:shadow-black/40 bg-slate-200 shadow-slate-400/40 !text-xs shadow-lg backdrop-blur sm:inline-flex ${chip.className}`}
+              className={`chip pointer-events-none absolute hidden animate-float bg-ink-900/80 !text-xs shadow-lg shadow-black/40 backdrop-blur sm:inline-flex ${chip.className}`}
               style={{ animationDelay: chip.delay }}
             >
-              <span className="h-1.5 w-1.5 rounded-full dark:bg-cyan-300 bg-cyan-600" />
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
               {chip.label}
             </span>
           ))}
 
-          <p className="pointer-events-none absolute inset-x-0 bottom-0 hidden text-center font-mono text-[11px] uppercase tracking-[0.25em] dark:text-slate-500 text-slate-600 lg:block">
+          <p className="pointer-events-none absolute inset-x-0 bottom-0 hidden text-center font-mono text-[11px] uppercase tracking-[0.25em] text-slate-500 lg:block">
             drag to spin the network
           </p>
         </motion.div>
@@ -165,14 +164,14 @@ const Intro = () => {
 
       {/* Stats */}
       <div className="container-x mt-12">
-        <motion.dl {...fadeUp(0.9)} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <motion.dl {...fadeUp(0.9)} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="card px-5 py-4 text-center sm:text-left">
+            <div key={stat.label} className="card px-3 py-4 text-center min-[400px]:px-5 lg:text-left">
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display text-3xl font-semibold dark:text-white text-slate-900 sm:text-4xl">
+              <dd className="whitespace-nowrap font-display text-2xl font-semibold tabular-nums text-white min-[400px]:text-3xl sm:text-4xl">
                 <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
               </dd>
-              <dd className="mt-1 text-xs leading-snug dark:text-slate-400 text-slate-700 sm:text-sm">{stat.label}</dd>
+              <dd className="mt-1 text-xs leading-snug text-slate-400 sm:text-sm">{stat.label}</dd>
             </div>
           ))}
         </motion.dl>

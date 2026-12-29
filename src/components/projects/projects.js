@@ -46,22 +46,22 @@ const BrowserMockup = ({ image, name, reverse }) => {
 const FeaturedProject = ({ project, index, onViewCaseStudy }) => {
   const reverse = index % 2 === 1;
   return (
-    <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       <Reveal className={reverse ? 'lg:order-2' : ''}>
         <BrowserMockup image={project.image} name={project.name} reverse={reverse} />
       </Reveal>
 
       <Reveal delay={0.1}>
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300">Featured · 0{index + 1}</p>
-        <h3 className="mt-3 font-display text-3xl font-semibold dark:text-white text-slate-900 sm:text-4xl">{project.name}</h3>
-        <p className="mt-1 text-lg dark:text-slate-400 text-slate-600">{project.subtitle}</p>
+        <h3 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">{project.name}</h3>
+        <p className="mt-1 text-lg text-slate-400">{project.subtitle}</p>
 
         <div className="mt-6 inline-flex items-baseline gap-3 rounded-xl border border-violet-400/30 bg-violet-500/10 px-4 py-3">
           <span className="text-gradient font-display text-2xl font-semibold">{project.metric.value}</span>
-          <span className="text-sm dark:text-slate-300 text-slate-700">{project.metric.label}</span>
+          <span className="text-sm text-slate-300">{project.metric.label}</span>
         </div>
 
-        <p className="mt-6 leading-relaxed dark:text-slate-300 text-slate-700">{project.description}</p>
+        <p className="mt-6 leading-relaxed text-slate-300">{project.description}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tools.map((tool) => (
@@ -75,9 +75,11 @@ const FeaturedProject = ({ project, index, onViewCaseStudy }) => {
           <button onClick={() => onViewCaseStudy(project.id)} className="btn-primary">
             Read case study →
           </button>
-          <a href={project.code} target="_blank" rel="noreferrer" className="btn-ghost">
-            <FiGithub /> View on GitHub <FiArrowUpRight />
-          </a>
+          {project.code && (
+            <a href={project.code} target="_blank" rel="noreferrer" className="btn-ghost">
+              <FiGithub /> View on GitHub <FiArrowUpRight />
+            </a>
+          )}
         </div>
       </Reveal>
     </article>
@@ -91,45 +93,57 @@ const imageClass = (project) =>
     : 'object-cover object-top';
 
 const ProjectCard = ({ project, onOpen }) => (
-  <TiltCard max={8} className="card flex h-full flex-col overflow-hidden rounded-2xl">
-    <button type="button" onClick={() => onOpen(project)} className="text-left" aria-label={`Open details for ${project.name}`}>
-      <div className="relative aspect-video overflow-hidden">
+  <TiltCard max={8} className="card flex h-full flex-row overflow-hidden rounded-2xl lg:flex-col">
+    <button
+      type="button"
+      onClick={() => onOpen(project)}
+      className="block w-28 shrink-0 text-left min-[480px]:w-40 md:w-56 lg:w-auto"
+      aria-label={`Open details for ${project.name}`}
+    >
+      <div className="relative h-full min-h-[9rem] overflow-hidden lg:aspect-video lg:h-auto lg:min-h-0">
         <img
           src={project.image}
           alt=""
           loading="lazy"
-          className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${imageClass(project)}`}
+          className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-110 ${imageClass(project)} max-lg:!p-3`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
-        <span className="absolute bottom-3 left-4 font-mono text-[11px] uppercase tracking-widest text-cyan-200">
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent lg:block" />
+        <span className="absolute bottom-3 left-4 hidden font-mono text-[11px] uppercase tracking-widest text-cyan-200 lg:block">
           {project.categories.join(' · ')}
         </span>
       </div>
     </button>
 
-    <div className="flex flex-1 flex-col p-5">
-      <h4 className="font-display text-lg font-semibold text-white">{project.name}</h4>
-      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-400">{project.description}</p>
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {project.tools.slice(0, 4).map((tool) => (
-          <span key={tool} className="chip !px-2.5 !text-[10px]">
+    <div className="flex min-w-0 flex-1 flex-col p-4 lg:p-5">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-300 lg:hidden">
+        {project.categories.join(' · ')}
+      </p>
+      <h4 className="font-display text-base font-semibold text-white lg:text-lg">{project.name}</h4>
+      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-400 lg:mt-2 lg:line-clamp-3">
+        {project.description}
+      </p>
+      <div className="mt-3 hidden flex-wrap gap-1.5 min-[480px]:flex lg:mt-4">
+        {project.tools.slice(0, 4).map((tool, i) => (
+          <span key={tool} className={`chip !px-2.5 !text-[10px] ${i >= 3 ? 'max-md:hidden' : ''}`}>
             {tool}
           </span>
         ))}
       </div>
-      <div className="mt-auto flex items-center justify-between pt-5">
+      <div className="mt-auto flex items-center justify-between pt-3 lg:pt-5">
         <button type="button" onClick={() => onOpen(project)} className="text-sm font-medium text-violet-300 hover:text-white">
           View details →
         </button>
-        <a
-          href={project.code}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${project.name} on GitHub`}
-          className="text-lg text-slate-400 hover:text-white"
-        >
-          <FiGithub />
-        </a>
+        {project.code && (
+          <a
+            href={project.code}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${project.name} on GitHub`}
+            className="text-lg text-slate-400 hover:text-white"
+          >
+            <FiGithub />
+          </a>
+        )}
       </div>
     </div>
   </TiltCard>
@@ -191,9 +205,18 @@ const ProjectModal = ({ project, onClose }) => {
               </span>
             ))}
           </div>
-          <a href={project.code} target="_blank" rel="noreferrer" className="btn-primary mt-8">
-            <FiGithub /> View on GitHub
-          </a>
+          {project.code && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={project.code} target="_blank" rel="noreferrer" className="btn-primary">
+                <FiGithub /> {project.codeLabel || 'View on GitHub'}
+              </a>
+              {(project.extraCode || []).map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn-ghost">
+                  <FiGithub /> {link.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>
@@ -217,17 +240,17 @@ const Projects = () => {
           subtitle="Featured work from my résumé, followed by more builds across GenAI, full-stack and security."
         />
 
-        <div className="space-y-24 lg:space-y-32">
+        <div className="space-y-16 lg:space-y-32">
           {featuredProjects.map((project, index) => (
             <FeaturedProject key={project.id} project={project} index={index} onViewCaseStudy={setCaseStudyOpen} />
           ))}
         </div>
 
         {/* More projects */}
-        <div className="mt-28">
+        <div className="mt-20 lg:mt-28">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">More projects</h3>
-            <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+            <div role="tablist" aria-label="Filter projects" className="card flex max-w-full flex-nowrap gap-1 self-start overflow-x-auto !rounded-full p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {projectCategories.map((category) => (
                 <button
                   key={category}
@@ -235,14 +258,14 @@ const Projects = () => {
                   role="tab"
                   aria-selected={filter === category}
                   onClick={() => setFilter(category)}
-                  className={`relative rounded-full px-4 py-1.5 text-sm transition-colors ${
-                    filter === category ? 'text-white' : 'text-slate-400 hover:text-white'
+                  className={`relative isolate shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors min-[400px]:text-sm sm:px-4 ${
+                    filter === category ? 'text-snow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {filter === category && (
                     <motion.span
                       layoutId="project-filter"
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600/70 to-cyan-600/60"
+                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 dark:from-violet-600/70 dark:to-cyan-600/60"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -252,7 +275,7 @@ const Projects = () => {
             </div>
           </Reveal>
 
-          <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div layout className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-6">
             <AnimatePresence mode="popLayout">
               {visible.map((project) => (
                 <motion.div
@@ -272,7 +295,7 @@ const Projects = () => {
       </div>
 
       <AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
-      <CaseStudyModal projectId={caseStudyOpen} isOpen={!!caseStudyOpen} onClose={() => setCaseStudyOpen(null)} />
+      <CaseStudyModal projectId={caseStudyOpen} onClose={() => setCaseStudyOpen(null)} />
     </section>
   );
 };

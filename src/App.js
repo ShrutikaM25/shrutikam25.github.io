@@ -5,7 +5,6 @@ import { ThemeProvider } from './utils/ThemeContext';
 import Navbar from './components/home/home';
 import Intro from './components/intro/intro';
 import AboutMe from './components/about/about';
-import Testimonials from './components/testimonials/testimonials';
 import WorkExperience from './components/experience/experience';
 import Projects from './components/projects/projects';
 import Skills from './components/skills/skills';
@@ -43,7 +42,6 @@ function App() {
         <main className="overflow-x-clip">
           <Intro />
           <AboutMe />
-          <Testimonials />
           <WorkExperience />
           <Projects />
           <Skills />

@@ -75,7 +75,7 @@ const AboutMe = () => (
               return (
                 <Reveal key={area.title} delay={0.08 * i}>
                   <TiltCard max={12} className="card h-full rounded-2xl p-5">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-lg text-white">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-lg text-snow">
                       <Icon />
                     </span>
                     <h3 className="mt-4 font-display text-base font-semibold text-white">{area.title}</h3>

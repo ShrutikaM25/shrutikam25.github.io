@@ -1,5 +1,11 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
+// Colours come from CSS variables (defined in src/index.css) so the whole site
+// re-themes by flipping a class on <html>. `snow` is a fixed white for text on
+// coloured surfaces; everything else follows the theme.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (prefix, steps) => Object.fromEntries(steps.map((s) => [s, v(`${prefix}-${s}`)]));
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -7,13 +13,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: {
-          950: '#05050a',
-          900: '#0a0a14',
-          800: '#10101e',
-          700: '#181829',
-          600: '#22223a',
-        },
+        white: v('white'),
+        black: v('black'),
+        snow: '#ffffff',
+        ink: scale('ink', [950, 900, 800, 700, 600]),
+        slate: scale('slate', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        cyan: scale('cyan', [200, 300]),
+        violet: { ...scale('violet', [200, 300]), 950: v('violet-950') },
+        emerald: scale('emerald', [300]),
+        amber: scale('amber', [200, 300]),
+        pink: scale('pink', [300]),
+        rose: scale('rose', [300]),
       },
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],

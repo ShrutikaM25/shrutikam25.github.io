@@ -9,9 +9,6 @@ export const personalData = {
   roles: ['AI Software Engineer', 'LLM & RAG Systems Builder', 'Multi-Agent Systems Engineer', 'Full Stack Developer'],
   tagline:
     'I ship production LLM, RAG and multi-agent systems for enterprise data-protection platforms at Dell Technologies, owning the full lifecycle from design to deployment.',
-  location: 'Pune, Maharashtra, India',
-  email: 'shrutikam03@gmail.com',
-  phone: '+91 90284 83896',
   github: 'https://github.com/ShrutikaM25',
   linkedIn: 'https://linkedin.com/in/shrutika-malve',
   website: 'https://shrutikam.netlify.app',

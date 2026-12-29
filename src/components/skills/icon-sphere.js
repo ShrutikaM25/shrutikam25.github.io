@@ -167,7 +167,7 @@ const IconSphere = ({ items }) => {
           }}
           className="absolute left-1/2 top-1/2 flex flex-col items-center gap-1 will-change-transform"
         >
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/95 shadow-lg shadow-violet-950/50">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-snow/95 shadow-lg shadow-violet-950/50 ring-1 ring-slate-900/5">
             <SkillIcon name={name} className="h-6 w-6" />
           </span>
           <span className="whitespace-nowrap font-mono text-[10px] text-slate-300">{name}</span>

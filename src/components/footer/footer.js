@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiArrowUp, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiArrowUp, FiGithub, FiLinkedin } from 'react-icons/fi';
 import logo from '../../utils/2.png';
 import { personalData } from '../../utils/data/personal-data';
 import { navLinks } from '../home/home';
@@ -7,7 +7,6 @@ import { navLinks } from '../home/home';
 const socials = [
   { href: personalData.github, label: 'GitHub', icon: FiGithub },
   { href: personalData.linkedIn, label: 'LinkedIn', icon: FiLinkedin },
-  { href: `mailto:${personalData.email}`, label: 'Email', icon: FiMail },
 ];
 
 const Footer = () => (
@@ -18,7 +17,7 @@ const Footer = () => (
           <img src={logo} alt="" className="h-9 w-auto" />
           <span className="font-display text-lg font-semibold text-white">{personalData.name}</span>
         </a>
-        <p className="mt-3 text-sm text-slate-400">{personalData.title}. Building real-time, LLM-powered products from Pune, India.</p>
+        <p className="mt-3 text-sm text-slate-400">{personalData.title}. Building production LLM, RAG and multi-agent systems.</p>
       </div>
 
       <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3">
@@ -45,7 +44,7 @@ const Footer = () => (
         <a
           href="#home"
           aria-label="Back to top"
-          className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-600 text-white transition hover:-translate-y-1"
+          className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-600 text-snow transition hover:-translate-y-1"
         >
           <FiArrowUp />
         </a>
