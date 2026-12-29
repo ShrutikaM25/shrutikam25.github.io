@@ -59,20 +59,20 @@ const Navbar = () => {
     <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? 'border-b border-white/5 bg-ink-950/75 py-3 backdrop-blur-lg' : 'border-b border-transparent py-5'
+        scrolled ? 'dark:border-b dark:border-white/5 dark:bg-ink-950/75 dark:backdrop-blur-lg border-b border-slate-300 bg-slate-50/75 backdrop-blur-lg py-3' : 'dark:border-transparent border-transparent py-5'
       }`}
     >
       <div className="container-x flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-2.5" aria-label="Back to top">
           <img src={logo} alt="" className="h-9 w-auto" />
-          <span className="hidden font-display text-base font-semibold text-white sm:inline">{personalData.firstName}</span>
+          <span className="hidden font-display text-base font-semibold dark:text-white text-slate-900 sm:inline">{personalData.firstName}</span>
         </a>
 
         {/* Desktop navigation */}
         <nav
           aria-label="Main"
           className={`hidden items-center rounded-full border p-1.5 backdrop-blur-xl transition-colors duration-500 lg:flex ${
-            scrolled ? 'border-white/10 bg-ink-900/80 shadow-xl shadow-black/40' : 'border-white/5 bg-white/[0.03]'
+            scrolled ? 'dark:border-white/10 dark:bg-ink-900/80 dark:shadow-xl dark:shadow-black/40 border-slate-300 bg-slate-100/80 shadow-xl shadow-slate-900/10' : 'dark:border-white/5 dark:bg-white/[0.03] border-slate-300 bg-slate-200'
           }`}
         >
           {navLinks.map((link) => (
@@ -80,7 +80,7 @@ const Navbar = () => {
               key={link.id}
               href={`#${link.id}`}
               className={`relative rounded-full px-4 py-1.5 text-sm transition-colors ${
-                activeId === link.id ? 'text-white' : 'text-slate-400 hover:text-white'
+                activeId === link.id ? 'dark:text-white text-slate-900' : 'dark:text-slate-400 dark:hover:text-white text-slate-700 hover:text-slate-900'
               }`}
             >
               {activeId === link.id && (
@@ -103,7 +103,7 @@ const Navbar = () => {
             type="button"
             onClick={toggle}
             aria-label="Toggle theme"
-            className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-xl text-white transition hover:border-violet-400/60"
+            className="rounded-xl dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-violet-400/60 border-slate-300 bg-slate-200 text-slate-700 hover:border-violet-400/60 p-2.5 text-xl transition"
           >
             {isDark ? <FiSun /> : <FiMoon />}
           </button>
@@ -112,7 +112,7 @@ const Navbar = () => {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-xl text-white lg:hidden"
+            className="rounded-xl dark:border-white/10 dark:bg-white/5 dark:text-white border-slate-300 bg-slate-200 text-slate-700 p-2.5 text-xl lg:hidden"
           >
             <FiMenu />
           </button>
@@ -125,7 +125,7 @@ const Navbar = () => {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] flex flex-col bg-ink-950/95 px-6 pb-10 pt-6 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col dark:bg-ink-950/95 dark:backdrop-blur-xl bg-slate-50/95 backdrop-blur-xl px-6 pb-10 pt-6 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -136,7 +136,7 @@ const Navbar = () => {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-xl text-white"
+                className="rounded-xl dark:border-white/10 dark:bg-white/5 dark:text-white border-slate-300 bg-slate-200 text-slate-700 p-2.5 text-xl"
               >
                 <FiX />
               </button>
@@ -151,9 +151,9 @@ const Navbar = () => {
                   initial={{ opacity: 0, x: -24, rotateY: -30 }}
                   animate={{ opacity: 1, x: 0, rotateY: 0 }}
                   transition={{ delay: 0.05 * i }}
-                  className="flex items-baseline gap-4 py-2 font-display text-3xl font-semibold text-white"
+                  className="flex items-baseline gap-4 py-2 font-display text-3xl font-semibold dark:text-white text-slate-900"
                 >
-                  <span className="font-mono text-xs text-cyan-300">0{i + 1}</span>
+                  <span className="font-mono text-xs dark:text-cyan-300 text-cyan-600">0{i + 1}</span>
                   {link.label}
                 </motion.a>
               ))}
