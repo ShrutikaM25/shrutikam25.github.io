@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiDownload, FiMenu, FiX, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiDownload, FiMenu, FiX, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun } from 'react-icons/fi';
 import logo from '../../utils/2.png';
 import resume from '../../utils/Resume.pdf';
 import { personalData } from '../../utils/data/personal-data';
+import { useTheme } from '../../utils/ThemeContext';
 
 // Section ids rendered in App.js
 export const navLinks = [
@@ -17,6 +18,7 @@ export const navLinks = [
 ];
 
 const Navbar = () => {
+  const { isDark, toggle } = useTheme();
   const [activeId, setActiveId] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -97,6 +99,14 @@ const Navbar = () => {
           <a href={resume} download="Shrutika_Malve_Resume.pdf" className="btn-ghost hidden !px-4 !py-2 sm:inline-flex">
             <FiDownload /> Résumé
           </a>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-xl text-white transition hover:border-violet-400/60"
+          >
+            {isDark ? <FiSun /> : <FiMoon />}
+          </button>
           <button
             type="button"
             aria-label="Open menu"

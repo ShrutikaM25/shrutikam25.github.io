@@ -5,6 +5,7 @@ import { featuredProjects, projectCategories, projectsData } from '../../utils/d
 import SectionHeading from '../helper/section-heading';
 import Reveal from '../helper/reveal';
 import TiltCard from '../helper/tilt-card';
+import CaseStudyModal from './case-study-modal';
 
 // Screenshot inside a browser frame that rotates in 3D as it scrolls past
 const BrowserMockup = ({ image, name, reverse }) => {
@@ -42,7 +43,7 @@ const BrowserMockup = ({ image, name, reverse }) => {
   );
 };
 
-const FeaturedProject = ({ project, index }) => {
+const FeaturedProject = ({ project, index, onViewCaseStudy }) => {
   const reverse = index % 2 === 1;
   return (
     <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -52,15 +53,15 @@ const FeaturedProject = ({ project, index }) => {
 
       <Reveal delay={0.1}>
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300">Featured · 0{index + 1}</p>
-        <h3 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">{project.name}</h3>
-        <p className="mt-1 text-lg text-slate-400">{project.subtitle}</p>
+        <h3 className="mt-3 font-display text-3xl font-semibold dark:text-white text-slate-900 sm:text-4xl">{project.name}</h3>
+        <p className="mt-1 text-lg dark:text-slate-400 text-slate-600">{project.subtitle}</p>
 
         <div className="mt-6 inline-flex items-baseline gap-3 rounded-xl border border-violet-400/30 bg-violet-500/10 px-4 py-3">
           <span className="text-gradient font-display text-2xl font-semibold">{project.metric.value}</span>
-          <span className="text-sm text-slate-300">{project.metric.label}</span>
+          <span className="text-sm dark:text-slate-300 text-slate-700">{project.metric.label}</span>
         </div>
 
-        <p className="mt-6 leading-relaxed text-slate-300">{project.description}</p>
+        <p className="mt-6 leading-relaxed dark:text-slate-300 text-slate-700">{project.description}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tools.map((tool) => (
@@ -70,9 +71,14 @@ const FeaturedProject = ({ project, index }) => {
           ))}
         </div>
 
-        <a href={project.code} target="_blank" rel="noreferrer" className="btn-ghost mt-8">
-          <FiGithub /> View on GitHub <FiArrowUpRight />
-        </a>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button onClick={() => onViewCaseStudy(project.id)} className="btn-primary">
+            Read case study →
+          </button>
+          <a href={project.code} target="_blank" rel="noreferrer" className="btn-ghost">
+            <FiGithub /> View on GitHub <FiArrowUpRight />
+          </a>
+        </div>
       </Reveal>
     </article>
   );
@@ -197,6 +203,7 @@ const ProjectModal = ({ project, onClose }) => {
 const Projects = () => {
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
+  const [caseStudyOpen, setCaseStudyOpen] = useState(null);
   const visible = filter === 'All' ? projectsData : projectsData.filter((p) => p.categories.includes(filter));
 
   return (
@@ -212,7 +219,7 @@ const Projects = () => {
 
         <div className="space-y-24 lg:space-y-32">
           {featuredProjects.map((project, index) => (
-            <FeaturedProject key={project.id} project={project} index={index} />
+            <FeaturedProject key={project.id} project={project} index={index} onViewCaseStudy={setCaseStudyOpen} />
           ))}
         </div>
 
@@ -265,6 +272,7 @@ const Projects = () => {
       </div>
 
       <AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
+      <CaseStudyModal projectId={caseStudyOpen} isOpen={!!caseStudyOpen} onClose={() => setCaseStudyOpen(null)} />
     </section>
   );
 };

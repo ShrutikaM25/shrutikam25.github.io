@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import emailjs from 'emailjs-com';
-import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiSend } from 'react-icons/fi';
 import { personalData } from '../../utils/data/personal-data';
 import SectionHeading from '../helper/section-heading';
 import Reveal from '../helper/reveal';
@@ -13,8 +13,6 @@ const USER_ID = process.env.REACT_APP_EMAILJS_USER_ID;
 const channels = [
   { icon: FiLinkedin, label: 'LinkedIn', value: 'in/shrutika-malve', href: personalData.linkedIn },
   { icon: FiGithub, label: 'GitHub', value: 'ShrutikaM25', href: personalData.github },
-  { icon: FiPhone, label: 'Phone', value: personalData.phone, href: `tel:${personalData.phone.replace(/\s/g, '')}` },
-  { icon: FiMapPin, label: 'Location', value: personalData.location },
 ];
 
 const inputClass =
@@ -157,11 +155,7 @@ const Contact = () => {
                 {status === 'success' && <span className="text-emerald-300">Thanks! Your message is on its way.</span>}
                 {status === 'error' && (
                   <span className="text-rose-300">
-                    Couldn't send right now. Please email me at{' '}
-                    <a href={`mailto:${personalData.email}`} className="underline">
-                      {personalData.email}
-                    </a>
-                    .
+                    Couldn't send right now. Please try again or reach out via LinkedIn.
                   </span>
                 )}
               </p>
