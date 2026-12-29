@@ -48,11 +48,11 @@ html.light {
   --white: 15 23 42;
   --black: 71 85 105;
 
-  --ink-950: 244 246 252;
-  --ink-900: 255 255 255;
-  --ink-800: 238 241 248;
-  --ink-700: 226 230 241;
-  --ink-600: 208 214 230;
+  --ink-950: 250 248 245;
+  --ink-900: 255 255 254;
+  --ink-800: 244 241 236;
+  --ink-700: 234 230 223;
+  --ink-600: 217 211 202;
 
   --slate-50: 2 6 23;
   --slate-100: 15 23 42;
@@ -77,7 +77,17 @@ html.light {
   --pink-300: 219 39 119;
   --rose-300: 225 29 72;
 
-  --scroll-track: 244 246 252;
+  --scroll-track: 250 248 245;
+}
+
+/* Soft ambient washes keep the warm ivory base from reading as a flat sheet of paper */
+html.light body {
+  background-image:
+    radial-gradient(60rem 38rem at 8% -8%, rgb(167 139 250 / 0.20), transparent 62%),
+    radial-gradient(50rem 34rem at 100% 12%, rgb(103 232 249 / 0.20), transparent 60%),
+    radial-gradient(48rem 34rem at 0% 55%, rgb(253 186 116 / 0.14), transparent 62%),
+    radial-gradient(52rem 36rem at 100% 90%, rgb(251 182 206 / 0.16), transparent 62%);
+  background-attachment: fixed;
 }
 
 @layer base {
@@ -142,9 +152,10 @@ html.light {
   }
   /* On light backgrounds a 3% tint disappears, so cards become white surfaces with a soft shadow */
   html.light .card {
-    background-color: #fff;
-    border-color: rgb(15 23 42 / 0.09);
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -16px rgb(15 23 42 / 0.16);
+    background-color: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(10px);
+    border-color: rgb(15 23 42 / 0.08);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 14px 36px -18px rgb(76 29 149 / 0.22);
   }
 
   .chip {
