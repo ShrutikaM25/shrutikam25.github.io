@@ -231,6 +231,14 @@ html.light body {
       linear-gradient(90deg, rgba(124, 58, 237, 0.16) 1px, transparent 1px);
   }
 
+  /* Experience timeline circle badge */
+  .experience-badge {
+    box-shadow: 0 0 0 6px rgb(var(--ink-950)), 0 0 30px rgba(139, 92, 246, 0.45);
+  }
+  html.light .experience-badge {
+    box-shadow: 0 0 0 1px rgb(139, 92, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2);
+  }
+
   /* 3D flip cards (Achievements) */
   .flip-scene {
     perspective: 1200px;
