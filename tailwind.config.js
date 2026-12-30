@@ -26,8 +26,8 @@ module.exports = {
         rose: scale('rose', [300]),
       },
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        display: ['"Space Grotesk"', 'Inter', ...defaultTheme.fontFamily.sans],
+        sans: ['"Outfit"', ...defaultTheme.fontFamily.sans],
+        display: ['"Playfair Display"', '"Outfit"', ...defaultTheme.fontFamily.sans],
         mono: ['"JetBrains Mono"', ...defaultTheme.fontFamily.mono],
       },
       keyframes: {

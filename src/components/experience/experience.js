@@ -10,9 +10,9 @@ const VISIBLE_HIGHLIGHTS = 4;
 
 // Tailwind needs literal class names, so map metric counts to grid layouts here
 const metricGrid = {
-  2: 'sm:grid-cols-2',
-  3: 'sm:grid-cols-3',
-  4: 'sm:grid-cols-4',
+  2: 'lg:grid-cols-2',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
 };
 
 const ExperienceItem = ({ exp }) => {
@@ -21,9 +21,9 @@ const ExperienceItem = ({ exp }) => {
   const highlights = expanded ? exp.highlights : exp.highlights.slice(0, VISIBLE_HIGHLIGHTS);
 
   return (
-    <li className="relative pl-16 sm:pl-24">
-      <span className="absolute left-0 top-2 grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-snow shadow-[0_0_0_6px_rgb(var(--ink-950)),0_0_30px_rgba(139,92,246,0.45)] sm:h-12 sm:w-12">
-        <img src={exp.logo} alt="" className="h-full w-full object-contain p-1" />
+    <li className="relative pl-20 sm:pl-32">
+      <span className="absolute left-0 top-0 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-snow shadow-[0_0_0_6px_rgb(var(--ink-950)),0_0_30px_rgba(139,92,246,0.45)] sm:h-24 sm:w-24">
+        <img src={exp.logo} alt="" className="h-full w-full object-contain p-2" />
       </span>
 
       <Reveal>
@@ -42,17 +42,16 @@ const ExperienceItem = ({ exp }) => {
             </p>
           )}
 
-          <dl className={`mt-6 grid grid-cols-2 gap-3 ${metricGrid[exp.metrics.length] || 'sm:grid-cols-3'}`}>
+          <ul className={`mt-6 grid grid-cols-2 gap-3 ${metricGrid[exp.metrics.length] || 'lg:grid-cols-3'}`}>
             {exp.metrics.map((metric) => (
-              <div key={metric.label} className="rounded-xl border border-white/10 bg-ink-800/60 p-4">
-                <dt className="sr-only">{metric.label}</dt>
-                <dd className="text-gradient whitespace-nowrap font-display text-xl font-semibold sm:text-2xl lg:text-3xl">
+              <li key={metric.label} className="rounded-xl border border-white/10 bg-ink-800/60 p-4">
+                <span className="text-gradient block whitespace-nowrap font-display text-2xl font-semibold lg:text-3xl">
                   {metric.value}
-                </dd>
-                <dd className="mt-1 text-xs text-slate-400">{metric.label}</dd>
-              </div>
+                </span>
+                <span className="mt-1 block text-xs leading-snug text-slate-400">{metric.label}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
 
           <ul className="mt-6 space-y-2.5">
             {highlights.map((point) => (
