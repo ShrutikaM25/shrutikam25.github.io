@@ -65,7 +65,7 @@ const Navbar = () => {
       <div className="container-x flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-2.5" aria-label="Back to top">
           <img src={logo} alt="" className="h-9 w-auto" />
-          <span className="hidden font-display text-base font-semibold text-white sm:inline">{personalData.firstName}</span>
+          <span className="hidden italic font-display text-base font-semibold text-white sm:inline">{personalData.firstName}</span>
         </a>
 
         {/* Desktop navigation */}
