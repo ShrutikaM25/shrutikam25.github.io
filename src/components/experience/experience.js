@@ -22,7 +22,7 @@ const ExperienceItem = ({ exp }) => {
 
   return (
     <li className="relative pl-20 sm:pl-28">
-      <span className="absolute left-14 top-0 -ml-8 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-snow shadow-[0_0_0_6px_rgb(var(--ink-950)),0_0_30px_rgba(139,92,246,0.45)] sm:left-20 sm:-ml-12 sm:h-24 sm:w-24">
+      <span className="absolute left-0 top-0 -ml-8 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-violet-400/70 bg-snow shadow-[0_0_0_6px_rgb(var(--ink-950)),0_0_30px_rgba(139,92,246,0.45)] sm:left-6 sm:-ml-12 sm:h-24 sm:w-24">
         <img src={exp.logo} alt="" className="h-full w-full object-contain p-2" />
       </span>
 
